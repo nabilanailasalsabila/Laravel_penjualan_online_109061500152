@@ -1,59 +1,49 @@
-@section('title','Kategori') 
+@extends('layouts.admin')
 
-@section('content')<h1>Kategori</h1> 
+@section('title', 'Kategori')
 
-<div class="card"> 
+@section('content')
+<h1>Kategori</h1>
 
-<form method="POST" action="{{ route('admin.categories.store') }}">@csrf<label>Nama Kategori<input class="input" 
+<div class="card">
+    <form method="POST" action="{{ route('admin.categories.store') }}">
+        @csrf
+        <label>Nama Kategori
+            <input class="input" name="name" required>
+        </label>
+        <button class="btn">Tambah</button>
+    </form>
+</div>
 
-name="name" required> 
-
-</label> 
-
-<button class="btn">Tambah</button> 
-
-</form> 
-
-</div> 
-
-<div class="card"> 
-
-<div class="table-scroll"><table> 
-
-<tr> 
-
-<th>Nama</th> 
-
-<th>Jumlah Produk</th> 
-
-<th>Aksi</th> 
-
-</tr>@foreach($categories as $category)<tr> 
-
-<td> 
-
-<form class="row" method="POST" action="{{ route('admin.categories.update',$category) }}">@csrf @method('PUT')<input 
-
-class="input" style="max-width:240px" name="name" value="{{ $category->name }}"> 
-
-<button class="btn">Simpan</button> 
-
-</form> 
-
-</td> 
-
-<td>{{ $category->products_count }}</td> 
-
-<td> 
-
-<form method="POST" action="{{ route('admin.categories.destroy',$category) }}">@csrf @method('DELETE')<button 
-
-class="btn btn-danger">Hapus</button> 
-
-</form> 
-
-</td> 
-
-</tr>@endforeach</table></div> 
-
-</div>@endsection 
+<div class="card">
+    <div class="table-scroll">
+        <table>
+            <tr>
+                <th>Nama</th>
+                <th>Jumlah Produk</th>
+                <th>Aksi</th>
+            </tr>
+            @foreach($categories as $category)
+                <tr>
+                    <td>
+                        <form class="row" method="POST" action="{{ route('admin.categories.update', $category) }}">
+                            @csrf
+                            @method('PUT')
+                            <input class="input" style="max-width:240px" name="name" value="{{ $category->name }}">
+                            <button class="btn">Simpan</button>
+                        </form>
+                    </td>
+                    <td>{{ $category->products_count }}</td>
+                    <td>
+                        <form method="POST" action="{{ route('admin.categories.destroy', $category) }}">
+                            @csrf
+                            @method('DELETE')
+                            <button class="btn btn-danger">Hapus</button>
+                        </form>
+                    </td>
+                </tr>
+            @endforeach
+        </table>
+    </div>
+</div>
+@endsection

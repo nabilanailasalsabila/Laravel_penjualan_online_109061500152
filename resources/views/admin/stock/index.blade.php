@@ -1,75 +1,46 @@
-@@extends('layouts.admin') 
+@extends('layouts.admin')
 
-@section('title','Stok') 
+@section('title', 'Stok & Barang Masuk')
 
-@section('content')<div class="row" style="justify-content:space-between"> 
+@section('content')
+<h1>Stok & Barang Masuk</h1>
 
-<h1>Histori Stok</h1> 
+@if ($errors->any())
+    <div class="card" style="margin-bottom: 16px;">
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
 
-<a class="btn" href="{{ route('admin.stock.create') }}">Barang Masuk</a> 
+<div class="card">
+    <form method="POST" action="{{ route('admin.stock.store') }}">
+        @csrf
+        <label>Produk
+            <select class="input" name="product_id" required>
+                @foreach($products as $product)
+                    <option value="{{ $product->id }}" {{ old('product_id') == $product->id ? 'selected' : '' }}>
+                        {{ $product->name }} ({{ $product->sku }}) - Stok: {{ $product->stock }}
+                    </option>
+                @endforeach
+            </select>
+        </label>
 
-</div> 
+        <label>Jumlah Masuk
+            <input class="input" type="number" name="quantity" value="{{ old('quantity') }}" min="1" required>
+        </label>
 
-<div class="card"> 
+        <label>Tanggal / Waktu Masuk
+            <input class="input" type="datetime-local" name="movement_at" value="{{ old('movement_at', now()->format('Y-m-d\TH:i')) }}" required>
+        </label>
 
-<form class="row" method="GET"> 
+        <label>Catatan
+            <input class="input" type="text" name="note" value="{{ old('note') }}">
+        </label>
 
-<label>Produk<select name="product_id"> 
-
-<option value="">Semua</option>@foreach($products as $product)<option value="{{ $product->id }}" 
-
-@selected(request('product_id')==$product->id)>{{ $product->name }}</option>@endforeach</select> 
-
-</label> 
-
-<label>Tipe<select name="type"> 
-
-<option value="">Semua</option> 
-
-<option value="IN">IN</option> 
-
-<option value="OUT">OUT</option> 
-
-</select> 
-
-</label> 
-
-<button class="btn">Filter</button> 
-
-</form> 
-
-</div> 
-
-<div class="card"> 
-
-<div class="table-scroll"><table> 
-
-<tr> 
-
-<th>Waktu</th> 
-
-<th>Produk</th> 
-
-<th>Tipe</th> 
-
-<th>Qty</th> 
-
-<th>Referensi</th> 
-
-<th>User</th> 
-
-</tr>@foreach($movements as $movement)<tr> 
-
-<td>{{ $movement->movement_at->format('d-m-Y H:i') }}</td> 
-
-<td>{{ $movement->product->name }}</td> 
-
-<td>{{ $movement->type }}</td> 
-
-<td>{{ $movement->quantity }}</td> 
-
-<td>{{ $movement->reference }}</td> 
-
-<td>{{ $movement->user?->name }}</td> 
-
-</tr>@endforeach</table></div>{{ $movements->links() }}</div>@endsection 
+        <button class="btn" type="submit">Catat Barang Masuk</button>
+    </form>
+</div>
+@endsection

@@ -1,23 +1,21 @@
-<?php 
- 
-namespace App\Http\Requests; 
- 
-use Illuminate\Foundation\Http\FormRequest; 
- 
-class CheckoutRequest extends FormRequest 
-{ 
-    public function authorize(): bool 
-    { 
-        return $this->user()?->role === 'customer'; 
-    } 
- 
-    public function rules(): array 
-    { 
-        return [ 
-            'recipient_name' => ['required', 'max:120'], 
-            'phone' => ['required', 'max:30'], 
-            'address' => ['required', 'string', 'max:1000'], 
-            'shipping_service_id' => ['required', 'exists:shipping_services,id'], 
-        ]; 
-    } 
-} 
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class OrderItem extends Model
+{
+    protected $guarded = [];
+
+    public function order(): BelongsTo
+    {
+        return $this->belongsTo(Order::class);
+    }
+
+    public function product(): BelongsTo
+    {
+        return $this->belongsTo(Product::class);
+    }
+}
